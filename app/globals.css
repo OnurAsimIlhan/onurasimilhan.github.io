@@ -352,6 +352,9 @@ svg {
   height: 54px;
   margin: 0;
 }
+.contact .button:nth-child(3) {
+  grid-column: 1 / -1;
+}
 .contact .mail {
   grid-column: 1 / -1;
   min-height: 44px;
@@ -1008,6 +1011,7 @@ svg {
     margin-top: calc(14 * var(--t));
   }
   .js .contact {
+    width: calc(530 * var(--t));
     margin-top: calc(32 * var(--t));
     display: flex;
     flex-wrap: wrap;

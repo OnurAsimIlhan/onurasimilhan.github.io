@@ -84,6 +84,22 @@ for (const [name, size] of [
       await isAt(page, 'complaint');
     });
 
+    test('the CV can be downloaded, on both screens that offer it', async ({ page }) => {
+      await open(page, '/', size);
+      for (const [id, picture] of [
+        ['cv', large ? at('cv') : 21],
+        ['contact', large ? 21 : 24],
+      ] as const) {
+        await jump(page, picture);
+        const button = page.locator(`#${id}`).getByRole('link', { name: en.ui.download });
+        await expect(button).toBeInViewport({ ratio: 1 });
+        const download = page.waitForEvent('download');
+        await button.click();
+        expect((await download).suggestedFilename()).toMatch(/\.pdf$/);
+        await isAt(page, id);
+      }
+    });
+
     test('contact links are right', async ({ page }) => {
       await open(page, '/', size);
       await jump(page, large ? 21 : 24);

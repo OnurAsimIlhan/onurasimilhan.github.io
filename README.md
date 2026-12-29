@@ -17,17 +17,17 @@ Built with Next.js, React and TypeScript. The result is plain files, so any web 
 
 ## Change something
 
-| What                     | Where                                                              |
-| ------------------------ | ------------------------------------------------------------------ |
-| Words                    | `content/en.ts` and `content/tr.ts`. Both must have the same parts |
-| Email, LinkedIn, GitHub  | `content/site.ts`                                                  |
-| Your CV as a PDF         | Put it in `public/`, write its name in `cv` in `content/site.ts`   |
-| Web address              | `url` in `content/site.ts`                                         |
-| Colours and sizes        | `app/globals.css`                                                  |
-| The order of the screens | `lib/screens.ts`                                                   |
-| What the dots draw       | `dots/wide.ts` (large screens), `dots/small.ts` (phones, tablets)  |
+| What                     | Where                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------- |
+| Words                    | `content/en.ts` and `content/tr.ts`. Both must have the same parts                    |
+| Email, LinkedIn, GitHub  | `content/site.ts`                                                                     |
+| Your CV                  | Edit the Google document. The button downloads it as a PDF, link in `content/site.ts` |
+| Web address              | `url` in `content/site.ts`                                                            |
+| Colours and sizes        | `app/globals.css`                                                                     |
+| The order of the screens | `lib/screens.ts`                                                                      |
+| What the dots draw       | `dots/wide.ts` (large screens), `dots/small.ts` (phones, tablets)                     |
 
-The download button is hidden while `cv` is `null`.
+The CV document has to stay open to “anyone with the link”, or the download stops working.
 
 ## How it works
 
