@@ -96,7 +96,7 @@ export function wideScenes(t: Content): Record<number, SceneData> {
         tag(0, 408, internships.also),
         ...internships.projects.flatMap((p, k) => [
           tag(k * COLUMN + 92, 464, p.name),
-          tag(k * COLUMN + 92, 490, p.text, { ...SOFT, size: 16, wrap: true, w: 176 }),
+          tag(k * COLUMN + 92, 490, p.text, { ...SOFT, size: 16, wrap: true, w: 166 }),
         ]),
       ],
     },
@@ -135,8 +135,8 @@ export function wideScenes(t: Content): Record<number, SceneData> {
         box(0, 609, 864, 66),
       ],
       tags: [
-        tag(384, 72, education.top, { size: 20 }),
-        tag(384, 106, education.topText, { ...SOFT, wrap: true, w: 170 }),
+        tag(362, 72, education.top, { size: 20 }),
+        tag(362, 106, education.topText, { ...SOFT, wrap: true, w: 184 }),
         tag(610, 54, education.school, { size: 23 }),
         tag(610, 98, education.degree),
         tag(610, 128, education.years, SOFT),

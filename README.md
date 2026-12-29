@@ -17,15 +17,16 @@ Built with Next.js, React and TypeScript. The result is plain files, so any web 
 
 ## Change something
 
-| What                     | Where                                                                                 |
-| ------------------------ | ------------------------------------------------------------------------------------- |
-| Words                    | `content/en.ts` and `content/tr.ts`. Both must have the same parts                    |
-| Email, LinkedIn, GitHub  | `content/site.ts`                                                                     |
-| Your CV                  | Edit the Google document. The button downloads it as a PDF, link in `content/site.ts` |
-| Web address              | `url` in `content/site.ts`                                                            |
-| Colours and sizes        | `app/globals.css`                                                                     |
-| The order of the screens | `lib/screens.ts`                                                                      |
-| What the dots draw       | `dots/wide.ts` (large screens), `dots/small.ts` (phones, tablets)                     |
+| What                                    | Where                                                                                 |
+| --------------------------------------- | ------------------------------------------------------------------------------------- |
+| Words                                   | `content/en.ts` and `content/tr.ts`. Both must have the same parts                    |
+| Email, LinkedIn, GitHub                 | `content/site.ts`                                                                     |
+| Your CV                                 | Edit the Google document. The button downloads it as a PDF, link in `content/site.ts` |
+| The picture shown next to a shared link | Words in `scripts/share-picture.mjs`, then `npm run picture` while the preview runs   |
+| Web address                             | `url` in `content/site.ts`                                                            |
+| Colours and sizes                       | `app/globals.css`                                                                     |
+| The order of the screens                | `lib/screens.ts`                                                                      |
+| What the dots draw                      | `dots/wide.ts` (large screens), `dots/small.ts` (phones, tablets)                     |
 
 The CV document has to stay open to “anyone with the link”, or the download stops working.
 

@@ -88,12 +88,12 @@ export function wide({ text, font, look, tilt }: Setup): Layout {
   const years = later(prepare, () =>
     text.life.flatMap((x, k) => P.pick(big(x.year, 82, 66), 236, 72, LEFT + 30, TOP + k * 166 + 43, 250)),
   );
-  const top500 = pick(big('500', 166, 128), 350, 140, 566, 108, 520);
+  const top500 = pick(big('500', 150, 116), 318, 128, 566, 114, 520);
   const home = pick(P.house(13), 180, 156, 857, 108, 240);
   const film = pick(P.film(11, 6), 200, 130, 1150, 108, 240);
   const pad = pick(P.gamepad, 84, 56, 564, 520, 100);
   const tr = text.lang === 'tr';
-  const hello = pick(tr ? big('Selam.', 226, 330) : big('Hi.', 560, 440), 800, 470, tr ? 622 : 660, 130);
+  const hello = pick(tr ? big('Selam.', 226, 330) : big('Hi.', 555, 440), 800, 470, tr ? 622 : 660, 130);
   const helloDot = tr ? 7 : 11;
   const drawing = later(prepare, () => {
     const total = OUTLINES.reduce((s, b) => s + 2 * (b[2] + b[3]), 0);
@@ -177,9 +177,10 @@ export function wide({ text, font, look, tilt }: Setup): Layout {
     const first = k < 500;
     if (look.said === 'send') {
       if (first) return set(o, x, y + Math.sin(t * 1.6) * 2, 4.8, 4.8, 1, 0.9);
+      // Falls apart, but stays clear of the name next to it.
       const a = random(k, 6) * 6.28 + t * 0.3;
-      const d = 40 + random(k, 7) * 130;
-      return set(o, x + Math.cos(a) * d, y + Math.sin(a) * d * 0.6, 4.8, 4.8, 0, 0.25);
+      const d = random(k, 7) * 30;
+      return set(o, x - 6 + Math.cos(a) * d, y + Math.sin(a) * d, 4.8, 4.8, 0, 0.25);
     }
     return set(o, x, y + Math.sin(t * 1.6 + (first ? 0 : 2)) * 2, 4.8, 4.8, 0, 0.9);
   };

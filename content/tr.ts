@@ -38,7 +38,7 @@ export const tr: Content = {
     {
       title: 'Ürün odaklı\nyapay zekâ mühendisi.\nFikirden\nyayına kadar.',
       lead: 'Önce asıl sorunu bulurum, sonra onu çözen ürünü geliştiririm.',
-      text: 'Önce, nasıl çalıştığımı anlatan kurgu bir hikâye. Sonra yaptığım diğer işler.',
+      text: 'Önce nasıl çalıştığımı gösteren kısa, kurgu bir örnek. Sonra geliştirdiğim işler.',
       next: 'Başlamak için kaydırın',
     },
     {
@@ -155,7 +155,7 @@ export const tr: Content = {
     {
       title: 'Türkiye’de ilk 500. Hâlâ öğreniyorum.',
       text: 'Bilkent’te tam burslu Bilgisayar Bilimleri okudum, üç ekip projesini yönettim. Üstüne 35 sertifika aldım.',
-      more: 'Üç büyük sertifika Coursera’da doğrulanabilir.',
+      more: 'Üç ana sertifika Coursera’da doğrulanabilir.',
       next: 'Sıradaki: iş dışında',
     },
     {
@@ -312,11 +312,11 @@ export const tr: Content = {
     ask: 'Hangi Marco, sorsun',
     send: 'Birini seçip göndersin',
     asked: {
-      title: 'Benimki de öyle yapar. Sorar: “Satış mı, Finans mı?”',
+      title: 'Benim yapay zekâm da sorar: “Satış mı, Finans mı?”',
       text: 'Kısa bir soru bir saniye sürer. Yanlış kişiye giden mesaj güveni sarsar.',
     },
     sent: {
-      title: 'Benimki önce sorardı.',
+      title: 'Benim yapay zekâm önce sorardı.',
       text: 'Doğru görünüp yanlış kişiye gidebilir. Bunu da kimse hemen fark etmez.',
     },
   },
@@ -428,15 +428,15 @@ export const tr: Content = {
         tools: 'Python, Java, makine öğrenmesi',
       },
     ],
-    also: 'Şunlar üzerinde de çalıştım',
+    also: 'Diğer projeler',
     projects: [
       {
-        name: 'Mağaza kameraları',
+        name: 'Mağaza içi analiz',
         text: 'Pazarlanabilirlik ödülü aldı.',
       },
       {
         name: 'Röntgende zatürre',
-        text: 'Doktorlarla birlikte, %94 doğruluk.',
+        text: '%94 doğruluk. Verileri doktorlarla etiketledik.',
       },
       {
         name: 'Uçak inişleri',
@@ -500,7 +500,7 @@ export const tr: Content = {
     won: [
       {
         name: 'Pazarlanabilirlik ödülü',
-        text: 'Mağaza kameraları, Bilkent bitirme projelerinde.',
+        text: 'Mağaza içi analiz, Bilkent bitirme projelerinde.',
       },
       {
         name: 'Programın en iyi projesi',
@@ -508,13 +508,13 @@ export const tr: Content = {
       },
       {
         name: 'Üç ekip projesini yönettim',
-        text: 'Mağaza kameraları, röntgen ve havalimanı.',
+        text: 'Mağaza içi analiz, röntgen ve havalimanı.',
       },
     ],
     wonSmall: [
       {
         name: 'Pazarlanabilirlik ödülü',
-        text: 'Mağaza kameraları',
+        text: 'Mağaza içi analiz',
       },
       {
         name: 'En iyi proje',

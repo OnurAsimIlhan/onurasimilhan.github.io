@@ -162,13 +162,16 @@ test('large: Tab reaches only things that can be seen', async ({ page }) => {
   const seen = new Set<string>();
   for (let k = 0; k < 60; k++) {
     await page.keyboard.press('Tab');
-    await page.waitForTimeout(450);
-    const f = await page.evaluate(() => {
+    const f = await page.evaluate(async () => {
       const el = document.activeElement as HTMLElement;
       if (el === document.body) return null;
+      // The page glides to the screen first. On a busy computer that takes longer.
+      const visible = () => el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+      await new Promise((done) => setTimeout(done, 300));
+      for (let n = 0; n < 40 && !visible(); n++) await new Promise((done) => setTimeout(done, 50));
       return {
         text: (el.textContent || el.ariaLabel || '').trim().slice(0, 30),
-        ok: el.checkVisibility({ opacityProperty: true, visibilityProperty: true }),
+        ok: visible(),
       };
     });
     if (!f) break;

@@ -1,9 +1,10 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import type { Content } from '@/content/types';
 import type { Look } from '@/dots/dot';
 import { LAST, PICTURES, progress, SCREENS } from '@/lib/screens';
+import { restoreBoot } from '@/lib/theme';
 import { useDots } from '@/lib/useDots';
 import { Certificates } from './Certificates';
 import { Header } from './Header';
@@ -26,6 +27,7 @@ export function Story({ t }: { t: Content }) {
   const list = useRef<HTMLDialogElement>(null);
   const look = useRef<Look>({ said: null, trap: null });
   const [demo, setDemo] = useState<Demo>(START);
+  useLayoutEffect(restoreBoot, []);
   const { screen, picture, large, go, field } = useDots({ view, canvas }, t, look);
 
   const change = useCallback(

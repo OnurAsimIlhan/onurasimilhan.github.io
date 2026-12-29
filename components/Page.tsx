@@ -34,6 +34,8 @@ export function metadataFor(t: Content): Metadata {
       description: t.meta.description,
       locale: t.lang === 'en' ? 'en_US' : 'tr_TR',
     },
+    // The picture itself is app/…/opengraph-image.png, see scripts/share-picture.mjs.
+    twitter: { card: 'summary_large_image' },
     // These need the final web address, so they appear once it is filled in.
     ...(site.url && {
       metadataBase: new URL(site.url),

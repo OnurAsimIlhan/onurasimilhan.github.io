@@ -6,7 +6,8 @@ export type Point = [x: number, y: number];
 
 /**
  * Draws a picture on a hidden canvas and spreads n points evenly over it.
- * It tries slightly different spacings and keeps the one that gives closest to n points.
+ * It tries slightly different spacings and keeps the fullest one that does not need more than n points. Points left
+ * over share a place with another one. Leaving points out instead would show as holes.
  */
 export function pick(draw: Draw, w: number, h: number, x: number, y: number, n = COUNT): Point[] {
   const c = document.createElement('canvas');
@@ -17,22 +18,30 @@ export function pick(draw: Draw, w: number, h: number, x: number, y: number, n =
   g.fillStyle = '#000';
   draw(g);
   const pixels = g.getImageData(0, 0, w, h).data;
-  const inside = (i: number, j: number) => pixels[(Math.floor(j) * w + Math.floor(i)) * 4 + 3] > 120;
+  const inside = new Uint8Array(w * h);
   let area = 0;
-  for (let i = 3; i < pixels.length; i += 4) if (pixels[i] > 120) area++;
+  for (let i = 0; i < inside.length; i++) if (pixels[i * 4 + 3] > 120) area += inside[i] = 1;
   const base = Math.max(2, Math.sqrt(area / n));
-  let best: Point[] | null = null;
-  for (let z = 1.03; z > 0.9 && best?.length !== n; z -= 0.0025) {
-    for (let f = 0.2; f < 1; f += 0.2) {
-      const step = base * z;
-      const list: Point[] = [];
-      for (let j = step * f; j < h; j += step)
-        for (let i = step * f; i < w; i += step) if (inside(i, j)) list.push([x + i, y + j]);
-      if (list.length >= n && (!best || list.length < best.length)) best = list;
+  let best = { count: 0, step: base, left: 0, top: 0 };
+  for (let z = 1.1; z > 0.95 && best.count !== n; z -= 0.005) {
+    const step = base * z;
+    for (let k = 0; k < 16; k++) {
+      const left = step * (0.2 + 0.2 * (k & 3));
+      const top = step * (0.2 + 0.2 * (k >> 2));
+      let count = 0;
+      for (let j = top; j < h; j += step) {
+        const row = Math.floor(j) * w;
+        for (let i = left; i < w; i += step) count += inside[row + Math.floor(i)];
+      }
+      if (count <= n && count > best.count) best = { count, step, left, top };
     }
   }
-  const found = best;
-  return Array.from({ length: n }, (_, k) => (found ? found[Math.floor((k * found.length) / n)] : [x, y]));
+  const found: Point[] = [];
+  if (best.count)
+    for (let j = best.top; j < h; j += best.step)
+      for (let i = best.left; i < w; i += best.step)
+        if (inside[Math.floor(j) * w + Math.floor(i)]) found.push([x + i, y + j]);
+  return Array.from({ length: n }, (_, k) => found[Math.floor((k * found.length) / n)] ?? [x, y]);
 }
 
 export const size =

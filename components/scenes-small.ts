@@ -114,8 +114,8 @@ export function smallScenes(t: Content): Record<number, SceneData> {
         ),
       ],
       tags: [
-        tag(186, 14, education.top, { size: 17 }),
-        tag(186, 38, education.topText, { ...SOFT, size: 14, wrap: true, w: 150, leading: 1.32 }),
+        tag(176, 14, education.top, { size: 17 }),
+        tag(176, 38, education.topText, { ...SOFT, size: 14, wrap: true, w: 156, leading: 1.32 }),
         tag(18, 126, education.school, { size: 17 }),
         tag(18, 151, education.degreeSmall, { ...SOFT, size: 14 }),
         ...education.wonSmall.flatMap((x, k) => [

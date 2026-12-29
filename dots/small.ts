@@ -84,7 +84,7 @@ export function small({ text, font, look, tilt }: Setup): Layout {
       })),
     ),
   );
-  const top500 = pick(big('500', 82, 64), 162, 70, 16, 19, 520);
+  const top500 = pick(big('500', 70, 57), 140, 62, 18, 23, 520);
   const years = later(prepare, () =>
     text.life.flatMap((x, k) => P.pick(big(x.year, 40, 32), 112, 36, 14, k * 96 + 27, 250)),
   );
@@ -163,9 +163,10 @@ export function small({ text, font, look, tilt }: Setup): Layout {
     const first = k < 500;
     if (look.said === 'send') {
       if (first) return set(o, x, y + Math.sin(t * 1.6), 2.8, 2.8, 1, 0.9);
+      // Falls apart, but stays clear of the name below it.
       const a = random(k, 6) * 6.28 + t * 0.3;
-      const d = 20 + random(k, 7) * 60;
-      return set(o, x + Math.cos(a) * d, y + Math.sin(a) * d * 0.6, 2.8, 2.8, 0, 0.25);
+      const d = random(k, 7) * 18;
+      return set(o, x + Math.cos(a) * d * 1.6, y - 5 + Math.sin(a) * d * 0.5, 2.8, 2.8, 0, 0.25);
     }
     return set(o, x, y + Math.sin(t * 1.6 + (first ? 0 : 2)), 2.8, 2.8, 0, 0.9);
   };

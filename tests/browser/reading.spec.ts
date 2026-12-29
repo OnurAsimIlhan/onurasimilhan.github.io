@@ -76,6 +76,59 @@ test('the language switch keeps the place', async ({ page }) => {
   await isAt(page, 'chat');
 });
 
+for (const path of ['/', '/tr/'])
+  for (const viewport of [LARGE, { width: 390, height: 844 }])
+    test(`${path} at ${viewport.width} px keeps every text inside its card`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto(path);
+      await page.waitForTimeout(500);
+      const outside = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>('.tag')].flatMap((tag) => {
+          const range = document.createRange();
+          range.selectNodeContents(tag);
+          const text = range.getBoundingClientRect();
+          if (!text.width) return [];
+          const cards = [...tag.parentElement!.querySelectorAll('.box')].map((x) =>
+            x.getBoundingClientRect(),
+          );
+          const over = cards.filter(
+            (c) => text.left > c.left && text.left < c.right && text.top >= c.top && text.top < c.bottom - 4,
+          );
+          return over.some((c) => text.right > c.right - 4 || text.bottom > c.bottom)
+            ? [tag.textContent]
+            : [];
+        }),
+      );
+      expect(outside).toEqual([]);
+    });
+
+test('an extension that adds a box to the page does not break it', async ({ page }) => {
+  await page.setViewportSize(LARGE);
+  await page.addInitScript(() => {
+    localStorage.setItem('theme', 'dark');
+    document.addEventListener('DOMContentLoaded', () => document.body.prepend(document.createElement('div')));
+  });
+  await page.goto('/');
+  await expect(page.locator('.steps')).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.locator('.next').filter({ visible: true }).click();
+  await isAt(page, 'complaint');
+});
+
+for (const path of ['/', '/tr/'])
+  test(`${path} has a picture for shared links`, async ({ page, request, baseURL }) => {
+    await page.goto(path);
+    const tag = (name: string) => page.locator(`meta[property="og:${name}"]`).getAttribute('content');
+    const address = new URL((await tag('image'))!);
+    expect(address.origin).toBe('https://onurasimilhan.github.io');
+    expect([await tag('image:width'), await tag('image:height')]).toEqual(['1200', '630']);
+    expect(await tag('image:alt')).toBeTruthy();
+    const picture = await request.get(baseURL + address.pathname + address.search);
+    expect(picture.status()).toBe(200);
+    expect(picture.headers()['content-type']).toBe('image/png');
+    expect((await picture.body()).length).toBeLessThan(300_000);
+  });
+
 test('all the words are there without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: LARGE });
   const page = await context.newPage();
